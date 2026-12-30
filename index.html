@@ -111,6 +111,29 @@ h2,h3{font-family:Cinzel,Georgia,serif}
 <input id="rq" placeholder="Search sport or rule…" oninput="renderRules()"><div id="rules"></div></section>
 <section id="tab-login" class="tab"><h2>🎓 Student Login</h2><div id="auth"></div>
 <div class="card"><h3>🔑 Organiser OTP Desk</h3><p class="muted">This offline app has no SMS server, so OTP codes requested on this phone appear here for the organiser to share with the student.</p><div id="otpDesk"></div></div></section>
+
+<section class="card" id="adminAccess"><h2>🔐 Editor Access</h2>
+<p class="muted">Owner, Results Editor and Participant Manager login. Access is given by the owner only.</p>
+<input id="sbEmail" type="email" placeholder="Email"><input id="sbPass" type="password" placeholder="Password">
+<div class="row"><button onclick="sbLogin()">Login</button><button class="ghost" onclick="sbSignup()">Sign up</button></div>
+<button class="ghost" onclick="sbLogout()">Logout</button><p class="msg" id="sbMsg"></p>
+<h3>Participant Name List</h3><input id="pEvent" placeholder="Event"><input id="pTeam" placeholder="Team"><input id="pName" placeholder="Participant name">
+<button onclick="addParticipant()">Add Participant</button><div id="participantList"></div></section>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const sb=supabase.createClient('https://ocvwbikqhivkbmtfywig.supabase.co','sb_publishable_7waoP3lMdg9j0N6AA0lrPg_I8VDeJj8');
+async function sbMsgRole(){const {data:{user}}=await sb.auth.getUser();if(!user){sbMsg.textContent='Not logged in';return}
+ const {data}=await sb.from('profiles').select('role,email').eq('user_id',user.id).single();
+ sbMsg.textContent=data?('Logged in: '+data.email+' | Role: '+data.role):'Logged in, waiting for owner to give access';loadParticipants();}
+async function sbLogin(){const {error}=await sb.auth.signInWithPassword({email:sbEmail.value,password:sbPass.value});sbMsg.textContent=error?error.message:'Login success';sbMsgRole();}
+async function sbSignup(){const {error}=await sb.auth.signUp({email:sbEmail.value,password:sbPass.value});sbMsg.textContent=error?error.message:'Sign up done. Owner access kudutha apram edit panna mudiyum.';}
+async function sbLogout(){await sb.auth.signOut();sbMsg.textContent='Logged out';}
+async function addParticipant(){const {data:{user}}=await sb.auth.getUser();const {error}=await sb.from('participants').insert({event:pEvent.value,team:pTeam.value,player_name:pName.value,created_by:user?user.id:null});
+ sbMsg.textContent=error?('Access illa / '+error.message):'Participant added';loadParticipants();}
+async function loadParticipants(){const {data}=await sb.from('participants').select('*').order('id',{ascending:false}).limit(50);
+ participantList.innerHTML=(data||[]).map(x=>'<div class="match"><div><b>'+x.player_name+'</b><div class="muted">'+x.event+' · '+x.team+'</div></div></div>').join('')||'<p class="muted">No participants yet</p>';}
+sbMsgRole();
+</script>
 </main>
 <nav id="nav"></nav>
 <script>
