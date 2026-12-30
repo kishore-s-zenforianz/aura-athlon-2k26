@@ -134,6 +134,26 @@ async function loadParticipants(){const {data}=await sb.from('participants').sel
  participantList.innerHTML=(data||[]).map(x=>'<div class="match"><div><b>'+x.player_name+'</b><div class="muted">'+x.event+' · '+x.team+'</div></div></div>').join('')||'<p class="muted">No participants yet</p>';}
 sbMsgRole();
 </script>
+
+<section class="card" id="siteContentEditor"><h2>✏️ Edit Website A to Z</h2>
+<p class="muted">Owner and access-given editors can edit announcement, schedule notes, rules notes, results and participants. Simple ah type panni Save pannunga.</p>
+<label>Announcement</label><textarea id="cAnnouncement" rows="3"></textarea>
+<label>Schedule Note</label><textarea id="cSchedule" rows="3"></textarea>
+<label>Rules Note</label><textarea id="cRules" rows="4"></textarea>
+<label>Points / Results Note</label><textarea id="cPoints" rows="3"></textarea>
+<button onclick="saveSiteContent()">Save All Changes</button><p class="msg" id="cMsg"></p>
+<div id="siteContentView"></div></section>
+<script>
+async function loadSiteContent(){const {data}=await sb.from('site_content').select('*');
+ const m={};(data||[]).forEach(x=>m[x.key]=x.value);
+ cAnnouncement.value=m.announcement||'';cSchedule.value=m.schedule_note||'';cRules.value=m.rules_note||'';cPoints.value=m.points_note||'';
+ siteContentView.innerHTML=['announcement','schedule_note','rules_note','points_note'].filter(k=>m[k]).map(k=>'<div class="card"><b>'+k.replace('_',' ').toUpperCase()+'</b><p>'+m[k]+'</p></div>').join('');}
+async function saveSiteContent(){const {data:{user}}=await sb.auth.getUser();
+ const rows=[['announcement',cAnnouncement.value],['schedule_note',cSchedule.value],['rules_note',cRules.value],['points_note',cPoints.value]].map(([key,value])=>({key,value,updated_by:user?user.id:null,updated_at:new Date().toISOString()}));
+ const {error}=await sb.from('site_content').upsert(rows);
+ cMsg.textContent=error?('Access illa / '+error.message):'Saved ✅ Ellarukum update theriyum';loadSiteContent();}
+loadSiteContent();
+</script>
 </main>
 <nav id="nav"></nav>
 <script>
