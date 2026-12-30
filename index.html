@@ -1,0 +1,181 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#04241a"><title>AURA ATHLON 2K26</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#04241a;color:#f5edd8;padding-bottom:78px}
+header{background:linear-gradient(160deg,#063d2a,#04241a 70%);padding:26px 18px 18px;text-align:center;border-bottom:2px solid #c9a227}
+.presents{letter-spacing:3px;font-size:11px;color:#e8cf8a}.mother{letter-spacing:2px;font-size:12px;color:#cfe8d8;margin-top:10px}
+h1{font-family:Georgia,serif;font-size:38px;margin:4px 0;color:#f3d98b}h2{font-family:Georgia,serif;color:#f3d98b;margin:18px 0 8px}h3{color:#e8cf8a;margin:14px 0 6px}
+.athlon{font-size:24px;letter-spacing:4px;color:#fff;font-weight:800}.host{color:#cfe8d8;font-size:13px;margin-top:8px}
+.rings{font-size:20px;letter-spacing:2px}.count{display:flex;gap:8px;justify-content:center;margin:14px 0 2px}
+.count div{background:#0a4a33;border:1px solid #c9a227;border-radius:10px;padding:8px 10px;min-width:62px}.count b{font-size:20px;color:#f3d98b;display:block}.count span{font-size:10px;letter-spacing:1px}
+main{padding:6px 16px 20px;max-width:760px;margin:auto}.card{background:#07301f;border:1px solid #175c3f;border-radius:14px;padding:14px;margin:12px 0}
+.match{display:flex;gap:12px;align-items:center;background:#07301f;border:1px solid #175c3f;border-radius:12px;padding:11px 12px;margin:8px 0}
+.ico{font-size:26px;width:44px;height:44px;display:grid;place-items:center;background:#0a4a33;border-radius:50%;flex:none}
+.badge{background:#c9a227;color:#04241a;font-weight:800;font-size:10px;padding:3px 8px;border-radius:20px;letter-spacing:1px}
+.badge.fin{background:#f3d98b}.muted{color:#b9d6c4;font-size:13px}table{width:100%;border-collapse:collapse}th,td{padding:9px 6px;text-align:left;border-bottom:1px solid #175c3f}th{color:#e8cf8a;font-size:12px;letter-spacing:1px}
+input,select,textarea{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #2b7a55;background:#052b1e;color:#fff;font-size:15px}
+button{background:linear-gradient(180deg,#e8cf8a,#c9a227);color:#04241a;border:0;border-radius:10px;padding:12px 16px;font-weight:800;font-size:15px;width:100%;margin:8px 0;cursor:pointer}
+button.ghost{background:transparent;color:#e8cf8a;border:1px solid #c9a227}.row{display:flex;gap:8px}.row>*{flex:1}
+nav{position:fixed;bottom:0;left:0;right:0;background:#032016;border-top:2px solid #c9a227;display:flex;z-index:9}
+nav button{flex:1;background:none;color:#b9d6c4;border-radius:0;margin:0;padding:9px 2px;font-size:11px}nav button.on{color:#f3d98b}
+nav .n{display:block;font-size:20px}.tab{display:none}.tab.on{display:block}.chips{display:flex;gap:6px;overflow-x:auto;padding:6px 0}
+.chip{flex:none;width:auto;padding:7px 12px;border-radius:20px;background:#0a4a33;color:#e8cf8a;border:1px solid #2b7a55;font-size:13px}
+.chip.on{background:#c9a227;color:#04241a}.msg{color:#f3d98b;min-height:20px;font-size:14px}details{background:#07301f;border:1px solid #175c3f;border-radius:12px;padding:12px;margin:8px 0}
+summary{font-weight:800;color:#f3d98b;font-size:17px;cursor:pointer}li{margin:6px 0}.shield{font-size:30px}
+</style></head><body>
+<header><div class="presents">ZENFORIANZ PRESENTS</div><div class="rings">🔵🟡⚫🟢🔴</div>
+<div class="mother">THE MOTHER EVENT</div><h1>AURA 2K26</h1><div class="athlon">ATHLON 2K26</div>
+<div class="host">Athletics &amp; Olympia Points<br>Hosted by <b>ZENFORIANZ · BDS 2021–2027</b><br>Preliminaries: 9 Jan – 1 Feb 2027</div>
+<div class="count" id="count"></div><div class="muted">to preliminaries kick-off · 9 January 2027</div></header>
+<main>
+<section id="tab-home" class="tab on">
+<h2>🏆 Up Next</h2><div id="upnext"></div>
+<h2>🥇 Points Leaders</h2><div class="card" id="leaders"></div>
+<h2>🛡️ Teams</h2><div id="teamsHome"></div>
+<div class="card"><h3>Let the Games Begin…</h3><p class="muted">49 matches across Chess, Carrom, Football, Kho-Kho, Badminton, Basketball, Volleyball, Tennikoit, Throwball and the ATHLON athletics day on 10 February 2027. Use the tabs below for the full schedule, Olympia points, rulebook and student login.</p></div>
+</section>
+<section id="tab-schedule" class="tab"><h2>📅 Schedule</h2>
+<input id="q" placeholder="Search event…" oninput="renderSchedule()"><div class="chips" id="chips"></div><div id="sched"></div></section>
+<section id="tab-points" class="tab"><h2>🥇 Olympia Points Table</h2><div class="card" id="medal"></div>
+<h2>📝 Record a Result</h2><div class="card">
+<label>Event</label><select id="rEvent"></select>
+<label>Category</label><select id="rCat"><option value="team">Team event — 10 / 5</option><option value="individual">Individual event — 5 / 3</option><option value="athlon">ATHLON individual — 5 / 3 / 1</option><option value="relay">ATHLON relay — 10 / 6 / 2</option></select>
+<label>Winner 🥇</label><select id="rWin"></select><label>Runner-up 🥈</label><select id="rRun"></select>
+<label>3rd place (ATHLON only)</label><select id="rThird"></select>
+<button onclick="addResult()">Save Result &amp; Update Points</button><div class="msg" id="rMsg"></div><div id="resultsList"></div></div>
+<h2>🏟️ Fixtures &amp; Points Criteria</h2><div class="card">
+<h3>League Fixture Format</h3><table><tr><th>Pool</th><th>Fixture</th></tr>
+<tr><td>Pool A</td><td>Team 1 vs Team 2</td></tr><tr><td>Pool B</td><td>Team 1 vs Team 2</td></tr>
+<tr><td>Pool A</td><td>Team 1 vs Team 3</td></tr><tr><td>Pool A</td><td>Team 2 vs Team 3</td></tr></table>
+<p class="muted">Qualifiers from Pool A and Pool B proceed into the semifinals, then the final.</p>
+<h3>Preliminary Match Points</h3><table><tr><th>Result</th><th>Points</th></tr>
+<tr><td>Winner</td><td>3</td></tr><tr><td>Draw</td><td>1</td></tr><tr><td>Loss</td><td>0</td></tr></table>
+<h3>Sports — Individual &amp; Team Events</h3><table><tr><th>Category</th><th>Winner</th><th>Runner-up</th></tr>
+<tr><td>Individual event</td><td>5</td><td>3</td></tr><tr><td>Team event</td><td>10</td><td>5</td></tr></table>
+<h3>ATHLON</h3><table><tr><th>Category</th><th>1st</th><th>2nd</th><th>3rd</th></tr>
+<tr><td>Individual</td><td>5</td><td>3</td><td>1</td></tr><tr><td>Relay (team)</td><td>10</td><td>6</td><td>2</td></tr></table>
+<h3>Pool Ranking — Point Difference Tie-Breaker</h3>
+<p>If teams in the same pool finish with equal wins or match points, ranking is decided by <b>Aggregate Point Difference</b> = Points Scored − Points Conceded, added across all pool matches. The higher (more positive) difference ranks higher, in both Pool A and Pool B.</p>
+<table><tr><th>Match</th><th>Score</th><th>Difference</th></tr>
+<tr><td>Match 1</td><td>15–14 (Win)</td><td>+1</td></tr><tr><td>Match 2</td><td>10–15 (Loss)</td><td>−5</td></tr>
+<tr><td><b>Total</b></td><td></td><td><b>−4</b></td></tr></table></div></section>
+<section id="tab-rules" class="tab"><h2>📖 Rulebook</h2>
+<input id="rq" placeholder="Search sport or rule…" oninput="renderRules()"><div id="rules"></div></section>
+<section id="tab-login" class="tab"><h2>🎓 Student Login</h2><div id="auth"></div>
+<div class="card"><h3>🔑 Organiser OTP Desk</h3><p class="muted">This offline app has no SMS server, so OTP codes requested on this phone appear here for the organiser to share with the student.</p><div id="otpDesk"></div></div></section>
+</main>
+<nav id="nav"></nav>
+<script>
+const EVENTS=[{"date": "2027-01-09", "day": "Saturday", "name": "Chess \u2013 Boys", "stage": "Till Semifinals"}, {"date": "2027-01-09", "day": "Saturday", "name": "Chess \u2013 Girls", "stage": "Till Semifinals"}, {"date": "2027-01-09", "day": "Saturday", "name": "Carrom \u2013 Boys", "stage": "Till Semifinals"}, {"date": "2027-01-09", "day": "Saturday", "name": "Carrom \u2013 Girls", "stage": "Till Semifinals"}, {"date": "2027-01-10", "day": "Sunday", "name": "Football \u2013 Boys", "stage": "Till Semifinals"}, {"date": "2027-01-10", "day": "Sunday", "name": "Kho-Kho \u2013 Girls", "stage": "Finals"}, {"date": "2027-01-18", "day": "Monday", "name": "Badminton Singles \u2013 Boys", "stage": "Till Semifinals"}, {"date": "2027-01-18", "day": "Monday", "name": "Badminton Singles \u2013 Girls", "stage": "Till Semifinals"}, {"date": "2027-01-19", "day": "Tuesday", "name": "Badminton Doubles \u2013 Boys", "stage": "Till Semifinals"}, {"date": "2027-01-19", "day": "Tuesday", "name": "Badminton Doubles \u2013 Girls", "stage": "Till Semifinals"}, {"date": "2027-01-20", "day": "Wednesday", "name": "Basketball \u2013 Boys", "stage": "Till Semifinals"}, {"date": "2027-01-21", "day": "Thursday", "name": "Volleyball \u2013 Boys", "stage": "Till Semifinals"}, {"date": "2027-01-22", "day": "Friday", "name": "Volleyball \u2013 Girls", "stage": "Till Semifinals"}, {"date": "2027-01-23", "day": "Saturday", "name": "Tennikoit Doubles \u2013 Boys", "stage": "Till Semifinals"}, {"date": "2027-01-23", "day": "Saturday", "name": "Tennikoit Doubles \u2013 Girls", "stage": "Till Semifinals"}, {"date": "2027-01-24", "day": "Sunday", "name": "Basketball \u2013 Girls", "stage": "Till Semifinals"}, {"date": "2027-01-24", "day": "Sunday", "name": "Throwball \u2013 Boys", "stage": "Till Semifinals"}, {"date": "2027-01-24", "day": "Sunday", "name": "Throwball \u2013 Girls", "stage": "Till Semifinals"}, {"date": "2027-01-25", "day": "Monday", "name": "Tennikoit \u2013 Mixed", "stage": "Till Semifinals"}, {"date": "2027-01-27", "day": "Wednesday", "name": "Badminton \u2013 Mixed", "stage": "Till Semifinals"}, {"date": "2027-01-28", "day": "Thursday", "name": "Tennikoit Singles \u2013 Boys", "stage": "Prelims"}, {"date": "2027-01-28", "day": "Thursday", "name": "Tennikoit Singles \u2013 Girls", "stage": "Prelims"}, {"date": "2027-01-29", "day": "Friday", "name": "Tennikoit Singles \u2013 Boys", "stage": "Till Semifinals"}, {"date": "2027-01-30", "day": "Saturday", "name": "Tennikoit Singles \u2013 Girls", "stage": "Till Semifinals"}, {"date": "2027-01-31", "day": "Sunday", "name": "Badminton Singles \u2013 Boys", "stage": "Finals"}, {"date": "2027-01-31", "day": "Sunday", "name": "Badminton Singles \u2013 Girls", "stage": "Finals"}, {"date": "2027-01-31", "day": "Sunday", "name": "Carrom Doubles \u2013 Boys", "stage": "Finals"}, {"date": "2027-01-31", "day": "Sunday", "name": "Carrom Doubles \u2013 Girls", "stage": "Finals"}, {"date": "2027-01-31", "day": "Sunday", "name": "Tennikoit \u2013 Mixed", "stage": "Finals"}, {"date": "2027-01-31", "day": "Sunday", "name": "Badminton Doubles \u2013 Girls", "stage": "Finals"}, {"date": "2027-01-31", "day": "Sunday", "name": "Badminton Doubles \u2013 Boys", "stage": "Finals"}, {"date": "2027-01-31", "day": "Sunday", "name": "Carrom Singles \u2013 Girls", "stage": "Finals"}, {"date": "2027-01-31", "day": "Sunday", "name": "Carrom Singles \u2013 Boys", "stage": "Finals"}, {"date": "2027-01-31", "day": "Sunday", "name": "Tennikoit Doubles \u2013 Girls", "stage": "Finals"}, {"date": "2027-01-31", "day": "Sunday", "name": "Tennikoit Doubles \u2013 Boys", "stage": "Finals"}, {"date": "2027-01-31", "day": "Sunday", "name": "Chess \u2013 Boys", "stage": "Finals"}, {"date": "2027-01-31", "day": "Sunday", "name": "Chess \u2013 Girls", "stage": "Finals"}, {"date": "2027-01-31", "day": "Sunday", "name": "Badminton \u2013 Mixed", "stage": "Finals"}, {"date": "2027-01-31", "day": "Sunday", "name": "Carrom \u2013 Mixed", "stage": "Finals"}, {"date": "2027-01-31", "day": "Sunday", "name": "Tennikoit Singles \u2013 Boys", "stage": "Finals"}, {"date": "2027-01-31", "day": "Sunday", "name": "Tennikoit Singles \u2013 Girls", "stage": "Finals"}, {"date": "2027-02-07", "day": "Sunday", "name": "Basketball \u2013 Boys", "stage": "Finals"}, {"date": "2027-02-07", "day": "Sunday", "name": "Basketball \u2013 Girls", "stage": "Finals"}, {"date": "2027-02-07", "day": "Sunday", "name": "Throwball \u2013 Boys", "stage": "Finals"}, {"date": "2027-02-07", "day": "Sunday", "name": "Throwball \u2013 Girls", "stage": "Finals"}, {"date": "2027-02-07", "day": "Sunday", "name": "Volleyball \u2013 Boys", "stage": "Finals"}, {"date": "2027-02-07", "day": "Sunday", "name": "Volleyball \u2013 Girls", "stage": "Finals"}, {"date": "2027-02-07", "day": "Sunday", "name": "Football \u2013 Boys", "stage": "Finals"}, {"date": "2027-02-10", "day": "Wednesday", "name": "ATHLON \u2013 Athletics Day", "stage": "Main Event"}], RULES={"Throwball": ["Each batch will have 2 teams (1 boys' & 1 girls').", "12 players per team (9 main + 3 substitutes).", "Each match is played for 21 points.", "Players must follow proper rotation during the game.", "Be on time \u2014 the referee's decision is final."], "Volleyball": ["Two teams from each batch \u2014 1 boys & 1 girls team.", "Total participants: 11 (6 main + 5 substitutes).", "League matches: single set of 21 points.", "Finals: best of 3 sets.", "Referee's decision is final.", "Maintain discipline and fair play throughout.", "Any violation will lead to disqualification."], "Basketball": ["Two teams for each batch (1 boys team & 1 girls team).", "Participants: 12 (5 main + 7 substitutes).", "Girls: 5\u20133\u20135 (5 min 1st half, 3 min break, 5 min 2nd half). Boys: 7\u20133\u20137.", "Each team has one timeout per half.", "In case of a tie, 2 minutes extra time will be given.", "Players should be disciplined in conduct, dress, offence, defence and communication.", "The referee's decision is final."], "Football": ["One boys team per batch (7 players + 5 substitutes).", "Match time: 7 min (1st half) + 3 min break + 7 min (2nd half).", "Tie-breaker will be decided by penalties.", "Fouls: 2 yellow cards; 3 \u2014 red card (ban from next match).", "Players must be on time, in proper jerseys & boots, with no ornaments.", "The referee's decision is final."], "Cricket": ["One boys team from each batch.", "8 main players + 4 substitute players.", "8 overs per side.", "No singles.", "Players must assemble by the specified time and be in proper jerseys.", "Matches will be in league format.", "Umpire's decision will be final."], "Kho-Kho": ["Each batch will have two teams (one boys' & one girls'), 12 players (9 playing + 3 substitutes).", "Match duration: 7 minutes \u2013 3 minutes break \u2013 7 minutes.", "In case of a tie, 3 minutes extra time will be given.", "Follow official Kho-Kho rules and respect the umpire's instructions.", "Safety first \u2014 nails trimmed, no jewellery, no unsafe contact.", "The umpire's decision is final."], "Badminton": ["Participants in each batch for Singles (boys & girls), Doubles (boys & girls) and Mixed Doubles.", "Each match consists of 15 points; the 15th point is game point.", "Final only: best of three sets of 15 points, or a 30-point single set based on players' choice.", "Referee's decision will be final."], "Tennikoit": ["Participants in each batch for Singles (boys & girls), Doubles (boys & girls) and Mixed Doubles.", "Each match consists of 15 points.", "Tennikoit will be provided.", "Referee's decision will be final."], "Chess": ["Participants for each batch: 2 girls and 2 boys.", "Participants should bring their own board.", "Match timing: 15 minutes. Be on time.", "2 illegal moves will be considered a foul; touch piece is also included.", "Knockout matches, so prepare accordingly.", "Arbiter's decision will be the final result."], "Carrom": ["Participants in each batch for Singles (boys & girls), Doubles (boys & girls) and Mixed Doubles.", "Thumbing and scissoring are allowed.", "Foul: half base and half red claimed as foul.", "Knockout matches only.", "Direct hit of arrow coins is not allowed.", "Should not move the chairs while playing.", "Arbiter's decision will be the final result."]};
+const TEAMS=["Dravencorez","Troizeanz","Salvatronz","Grifforianz","Shandorianz"];
+const ICONS={Chess:"♟️",Carrom:"🎯",Football:"⚽","Kho-Kho":"🏃",Badminton:"🏸",Basketball:"🏀",Volleyball:"🏐",Tennikoit:"⭕",Throwball:"🤾",Cricket:"🏏",ATHLON:"🏟️"};
+const sport=n=>n.split(" ")[0];
+const store=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=d=>new Date(d+"T00:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});
+/* countdown */
+function tick(){let t=new Date("2027-01-09T00:00:00")-new Date();t=Math.max(t,0);
+let d=Math.floor(t/864e5),h=Math.floor(t/36e5)%24,m=Math.floor(t/6e4)%60,s=Math.floor(t/1e3)%60;
+count.innerHTML=[[d,"DAYS"],[h,"HOURS"],[m,"MINS"],[s,"SECS"]].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join("")}
+setInterval(tick,1000);tick();
+/* tabs */
+const TABS=[["home","🏠","Home"],["schedule","📅","Schedule"],["points","🥇","Points"],["rules","📖","Rules"],["login","🎓","Login"]];
+nav.innerHTML=TABS.map(t=>`<button data-t="${t[0]}" onclick="go('${t[0]}')"><span class="n">${t[1]}</span>${t[2]}</button>`).join("");
+function go(id){document.querySelectorAll(".tab").forEach(e=>e.classList.toggle("on",e.id=="tab-"+id));
+document.querySelectorAll("nav button").forEach(e=>e.classList.toggle("on",e.dataset.t==id));window.scrollTo(0,0)}
+go("home");
+/* schedule */
+let filter="All";const sports=["All",...new Set(EVENTS.map(e=>sport(e.name)))];
+chips.innerHTML=sports.map(s=>`<button class="chip" onclick="filter='${s}';renderSchedule()">${ICONS[s]||""} ${s}</button>`).join("");
+function matchHTML(e){return `<div class="match"><div class="ico">${ICONS[sport(e.name)]||"🏅"}</div><div style="flex:1"><b>${esc(e.name)}</b><div class="muted">${fmt(e.date)} · ${e.day}</div></div><span class="badge ${e.stage=="Finals"?"fin":""}">${esc(e.stage).toUpperCase()}</span></div>`}
+function renderSchedule(){document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c.textContent.includes(filter)));
+let qv=q.value.toLowerCase(),last="",h="";
+EVENTS.filter(e=>(filter=="All"||sport(e.name)==filter)&&e.name.toLowerCase().includes(qv)).forEach(e=>{
+if(e.date!=last){h+=`<h3>${fmt(e.date)} · ${e.day}</h3>`;last=e.date}h+=matchHTML(e)});
+sched.innerHTML=h||'<p class="muted">No matches found.</p>'}
+renderSchedule();
+upnext.innerHTML=EVENTS.slice(0,4).map(matchHTML).join("");
+teamsHome.innerHTML=TEAMS.map(t=>`<div class="match"><div class="ico shield">🛡️</div><b style="flex:1">${t}</b></div>`).join("");
+/* points */
+const PTS={team:[10,5,0],individual:[5,3,0],athlon:[5,3,1],relay:[10,6,2]};
+function standings(){let s=Object.fromEntries(TEAMS.map(t=>[t,{team:t,gold:0,silver:0,points:0}]));
+store("athlon_results",[]).forEach(r=>{let p=PTS[r.cat]||PTS.team;
+if(s[r.win]){s[r.win].gold++;s[r.win].points+=p[0]}
+if(s[r.run]){s[r.run].silver++;s[r.run].points+=p[1]}
+if(r.third&&s[r.third])s[r.third].points+=p[2]});
+return Object.values(s).sort((a,b)=>b.points-a.points||b.gold-a.gold||b.silver-a.silver)}
+function medalHTML(){return `<table><tr><th>Rank</th><th>Team</th><th>🥇 Gold</th><th>🥈 Silver</th><th>Points</th></tr>`+
+standings().map((s,i)=>`<tr><td>${["🥇","🥈","🥉"][i]||i+1}</td><td><b>${s.team}</b></td><td>${s.gold}</td><td>${s.silver}</td><td><b>${s.points}</b></td></tr>`).join("")+"</table>"}
+function renderPoints(){medal.innerHTML=medalHTML();
+leaders.innerHTML=standings().slice(0,3).map((s,i)=>`<p>${["🥇","🥈","🥉"][i]} <b>${s.team}</b> — ${s.points} pts</p>`).join("");
+let rs=store("athlon_results",[]);
+resultsList.innerHTML=rs.length?"<h3>Recorded Results</h3>"+rs.map((r,i)=>`<div class="match"><div style="flex:1"><b>${esc(r.event)}</b><div class="muted">🥇 ${esc(r.win)} · 🥈 ${esc(r.run)}${r.third?" · 🥉 "+esc(r.third):""}</div></div><button class="ghost" style="width:auto" onclick="delResult(${i})">✕</button></div>`).join(""):'<p class="muted">No results recorded yet on this phone.</p>'}
+rEvent.innerHTML=EVENTS.map(e=>`<option>${esc(e.name)} — ${fmt(e.date)}</option>`).join("");
+const teamOpts='<option value="">Select team</option>'+TEAMS.map(t=>`<option>${t}</option>`).join("");
+rWin.innerHTML=teamOpts;rRun.innerHTML=teamOpts;rThird.innerHTML='<option value="">None</option>'+TEAMS.map(t=>`<option>${t}</option>`).join("");
+function addResult(){if(!rWin.value||!rRun.value||rWin.value==rRun.value){rMsg.textContent="Choose a different winner and runner-up.";return}
+let rs=store("athlon_results",[]);rs.push({event:rEvent.value,cat:rCat.value,win:rWin.value,run:rRun.value,third:rThird.value});
+save("athlon_results",rs);rMsg.textContent="Saved ✓ Points table updated.";renderPoints()}
+function delResult(i){let rs=store("athlon_results",[]);rs.splice(i,1);save("athlon_results",rs);renderPoints()}
+renderPoints();
+/* rules */
+function renderRules(){let qv=rq.value.toLowerCase();
+rules.innerHTML=Object.entries(RULES).filter(([k,v])=>k.toLowerCase().includes(qv)||v.join(" ").toLowerCase().includes(qv))
+.map(([k,v])=>`<details><summary>${ICONS[k]||"🏅"} ${k}</summary><ol>${v.map(r=>`<li>${esc(r)}</li>`).join("")}</ol></details>`).join("")||'<p class="muted">No rules found.</p>'}
+renderRules();
+/* login */
+const hash=s=>{let h=0;for(let c of s)h=(h*31+c.charCodeAt(0))>>>0;return ""+h};
+let mode="login";
+function renderAuth(){let ses=store("athlon_session",null),students=store("athlon_students",[]);
+let me=students.find(s=>s.email==ses);
+if(me){auth.innerHTML=`<div class="card"><h3>👋 ${esc(me.name)}</h3>
+<p><b>Batch:</b> ${esc(me.batch)} · <b>Year:</b> ${esc(me.year)}</p><p><b>Email:</b> ${esc(me.email)}</p>
+<p><b>Phone:</b> ${esc(me.phone)}</p><p><b>Gender:</b> ${esc(me.gender)} · <b>DOB:</b> ${esc(me.dob)}</p>
+<p><b>Blood group:</b> ${esc(me.blood)}</p><p><b>Address:</b> ${esc(me.address)}</p>
+<button onclick="logout()">Logout</button></div>`}
+else if(mode=="register"){auth.innerHTML=`<div class="card"><h3>Create Student ID</h3>
+<input id="f_name" placeholder="Full name"><input id="f_batch" placeholder="Batch name">
+<input id="f_year" placeholder="Year (e.g. First Year)">
+<input id="f_email" type="email" placeholder="Email"><input id="f_phone" type="tel" placeholder="Phone number">
+<select id="f_gender"><option value="">Gender</option><option>Female</option><option>Male</option><option>Other</option></select>
+<label class="muted">Date of birth</label><input id="f_dob" type="date">
+<select id="f_blood"><option value="">Blood group</option>${["A+","A-","B+","B-","O+","O-","AB+","AB-"].map(b=>`<option>${b}</option>`).join("")}</select>
+<textarea id="f_address" placeholder="Address"></textarea>
+<input id="f_pass" type="password" placeholder="Create password">
+<button onclick="register()">Create My Login ID</button><div class="msg" id="aMsg"></div>
+<button class="ghost" onclick="mode='login';renderAuth()">Already registered? Login</button></div>`}
+else{auth.innerHTML=`<div class="card"><h3>Login</h3>
+<input id="l_id" placeholder="Email or phone number">
+<input id="l_pass" type="password" placeholder="Password">
+<button onclick="login()">Login with Password</button>
+<div class="row"><button class="ghost" onclick="requestOtp()">Request OTP</button></div>
+<input id="l_otp" inputmode="numeric" placeholder="Enter OTP code">
+<button onclick="otpLogin()">Login with OTP</button><div class="msg" id="aMsg"></div>
+<button class="ghost" onclick="mode='register';renderAuth()">New student? Create Login ID</button></div>`}
+renderOtpDesk()}
+function val(id){return document.getElementById(id).value.trim()}
+function register(){let s={name:val("f_name"),batch:val("f_batch"),year:val("f_year"),email:val("f_email").toLowerCase(),
+phone:val("f_phone"),gender:val("f_gender"),dob:val("f_dob"),blood:val("f_blood"),address:val("f_address"),pass:hash(val("f_pass"))};
+if(Object.values(s).some(v=>!v)){aMsg.textContent="Please fill every field.";return}
+let all=store("athlon_students",[]);
+if(all.some(x=>x.email==s.email||x.phone==s.phone)){aMsg.textContent="This email/phone is already registered. Please login.";return}
+all.push(s);save("athlon_students",all);save("athlon_session",s.email);renderAuth()}
+function findStudent(id){return store("athlon_students",[]).find(s=>s.email==id.toLowerCase()||s.phone==id)}
+function login(){let s=findStudent(val("l_id"));
+if(!s||s.pass!=hash(val("l_pass"))){aMsg.textContent="Invalid email/phone or password.";return}
+save("athlon_session",s.email);renderAuth()}
+function requestOtp(){let s=findStudent(val("l_id"));
+if(!s){aMsg.textContent="Register first, then request an OTP for your email/phone.";return}
+let code=""+Math.floor(100000+Math.random()*900000);
+let otps=store("athlon_otps",[]);otps.push({email:s.email,phone:s.phone,code,at:new Date().toLocaleTimeString()});
+save("athlon_otps",otps);aMsg.textContent="OTP generated — organiser can share it from the OTP Desk below.";renderOtpDesk()}
+function otpLogin(){let s=findStudent(val("l_id")),code=val("l_otp");
+let ok=store("athlon_otps",[]).some(o=>s&&o.email==s.email&&o.code==code);
+if(!ok){aMsg.textContent="Invalid OTP.";return}save("athlon_session",s.email);renderAuth()}
+function renderOtpDesk(){let otps=store("athlon_otps",[]);
+otpDesk.innerHTML=otps.length?otps.slice(-5).reverse().map(o=>`<p>📱 ${esc(o.phone)} · <b style="font-size:20px;color:#f3d98b">${o.code}</b> <span class="muted">${esc(o.at)}</span></p>`).join(""):'<p class="muted">No OTP requests yet.</p>'}
+function logout(){localStorage.removeItem("athlon_session");mode="login";renderAuth()}
+renderAuth();
+</script></body></html>
